@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daksh Rana — Full-Stack Developer</title>
+  <meta name="description" content="Full-stack developer (B.E. CSE, Year 3) building MERN web apps, real-time systems, and clean logical solutions." />
+  <meta name="theme-color" content="#0E0E0F" />
+
+  <!-- Open Graph / Social Preview (LinkedIn, WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Daksh Rana — Full-Stack Developer" />
+  <meta property="og:description" content="Full-stack developer building MERN apps and solving problems with clean logic. Open to work · B.E. CSE, Year 3." />
+  <meta property="og:url" content="https://github.com/dakshrana724" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Daksh Rana — Full-Stack Developer" />
+  <meta name="twitter:description" content="Full-stack developer building MERN apps and solving problems with clean logic." />
+
+  <!-- Inline SVG Favicon: DR -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230E0E0F'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23C6FF3D' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' letter-spacing='-1' fill='%23C6FF3D'%3EDR%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Theme & motion class initialization before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved || (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-motion');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ========================================================================
+       Design Tokens
+       ======================================================================== */
+    :root {
+      --bg: #0E0E0F;
+      --surface: #151517;
+      --surface-hover: #1A1A1D;
+      --text: #F2EFE9;
+      --text-muted: #A3A3A3;
+      --text-faint: rgba(242, 239, 233, 0.34);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --accent: #C6FF3D;
+      --accent-ink: #0E0E0F;
+
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme='light'] {
+      --bg: #F5F3EE;
+      --surface: #ECEAE3;
+      --surface-hover: #E4E1D8;
+      --text: #0E0E0F;
+      --text-muted: #525252;
+      --text-faint: rgba(14, 14, 15, 0.32);
+      --border: rgba(14, 14, 15, 0.11);
+      --border-strong: rgba(14, 14, 15, 0.28);
+      --accent: #C6FF3D;
+      --accent-ink: #0E0E0F;
+    }
+
+    /* ========================================================================
+       Base & Reset
+       ======================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ========================================================================
+       Top Utility Bar
+       ======================================================================== */
+    .topbar {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .theme-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 1px solid rgba(14, 14, 15, 0.35);
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       Main 12-Column Responsive Layout
+       ======================================================================== */
+    .page-grid {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 64px;
+    }
+
+    /* ========================================================================
+       Left Column — Sticky Identity / Hero
+       ======================================================================== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(14, 14, 15, 0.25);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      margin: 0 0 24px;
+      font-size: clamp(56px, 11vw, 150px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      color: var(--text);
+    }
+
+    .name-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.04em;
+    }
+
+    .name-word {
+      display: inline-block;
+    }
+
+    .js-motion .name-word {
+      transform: translateY(100%);
+    }
+
+    .js-motion.is-hero-ready .name-word {
+      animation: wordReveal 600ms cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+
+    .js-motion.is-hero-ready .word-1 { animation-delay: 0ms; }
+    .js-motion.is-hero-ready .word-2 { animation-delay: 60ms; }
+
+    @keyframes wordReveal {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.42em;
+      height: 0.08em;
+      background-color: var(--accent);
+      vertical-align: baseline;
+      margin-left: 0.06em;
+      animation: cursorBlink 1s steps(1, end) infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    .hero-tagline {
+      margin: 0 0 32px;
+      max-width: 44ch;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .rotator {
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      vertical-align: bottom;
+      height: 1.5em;
+    }
+
+    .rotator-measure {
+      display: inline-block;
+      visibility: hidden;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .rotator-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      color: var(--text);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
+    }
+
+    .rotator-item.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition: transform 420ms cubic-bezier(.2, .7, .2, 1), opacity 420ms cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .rotator-item.is-exit {
+      opacity: 0;
+      transform: translateY(-100%);
+      transition: transform 420ms cubic-bezier(.2, .7, .2, 1), opacity 420ms cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 150ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.94);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background-color: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      border-bottom: 1px solid transparent;
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .inline-link:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .copy-trigger {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .copy-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .copy-trigger.is-copied {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* ========================================================================
+       Right Column — Scrolling Content
+       ======================================================================== */
+    .content-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .key-hints {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .touch-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       Projects Index
+       ======================================================================== */
+    .project-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-item {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 200ms var(--ease);
+    }
+
+    .project-item:hover {
+      background-color: var(--surface);
+    }
+
+    .project-item.is-open {
+      background-color: var(--surface);
+    }
+
+    .project-trigger {
+      width: 100%;
+      min-height: 84px;
+      padding: 22px 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .project-num {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text-faint);
+      transition: color 200ms var(--ease);
+      min-width: 44px;
+    }
+
+    .project-item:hover .project-num,
+    .project-item.is-open .project-num {
+      color: var(--accent);
+    }
+
+    [data-theme='light'] .project-item:hover .project-num,
+    [data-theme='light'] .project-item.is-open .project-num {
+      color: var(--text);
+    }
+
+    .project-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .project-title {
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .project-impact {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .project-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .project-tags-preview {
+      display: none;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .project-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: transform 220ms var(--ease), color 200ms var(--ease);
+    }
+
+    .project-item:hover .project-arrow {
+      transform: translateX(6px);
+      color: var(--accent);
+    }
+
+    [data-theme='light'] .project-item:hover .project-arrow {
+      color: var(--text);
+    }
+
+    .project-item.is-open .project-arrow {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    [data-theme='light'] .project-item.is-open .project-arrow {
+      color: var(--text);
+    }
+
+    /* Smooth 250ms Expandable Panel (Height + Opacity) */
+    .project-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 250ms var(--ease), opacity 250ms var(--ease);
+    }
+
+    .project-item.is-open .project-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .project-panel-clip {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .project-panel-body {
+      padding: 4px 16px 26px 74px;
+    }
+
+    .project-desc {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    .project-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+    }
+
+    .project-chips li {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background-color: var(--bg);
+    }
+
+    .project-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 4px;
+    }
+
+    .btn-muted-disabled {
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ========================================================================
+       Toolkit Section
+       ======================================================================== */
+    .toolkit-list {
+      margin: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .toolkit-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolkit-row dt {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .toolkit-row dd {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    /* ========================================================================
+       Currently Section
+       ======================================================================== */
+    .currently-line {
+      margin: 0;
+      font-size: 17px;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .currently-tag {
+      padding: 2px 8px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ========================================================================
+       Footer
+       ======================================================================== */
+    .footer {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       Scroll Fade-Up Reveal (IntersectionObserver, Once Only)
+       ======================================================================== */
+    .js-motion .scroll-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 500ms cubic-bezier(.2, .7, .2, 1), transform 500ms cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .js-motion .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================================================
+       Responsive Breakpoints
+       ======================================================================== */
+    @media (max-width: 599px) {
+      .project-panel-body {
+        padding: 4px 14px 22px 14px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .topbar,
+      .footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .page-grid {
+        padding: 56px 32px 88px;
+      }
+
+      .project-tags-preview {
+        display: inline-flex;
+      }
+
+      .toolkit-row {
+        grid-template-columns: 150px 1fr;
+        align-items: baseline;
+        gap: 24px;
+      }
+
+      .footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .page-grid {
+        padding-top: 64px;
+        padding-bottom: 96px;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: 48px;
+        row-gap: 0;
+      }
+
+      .hero {
+        grid-column: 1 / span 5;
+        position: sticky;
+        top: 40px;
+        align-self: start;
+      }
+
+      .content-col {
+        grid-column: 6 / span 7;
+      }
+
+      .section {
+        padding: 96px 0;
+      }
+
+      .section:first-child {
+        padding-top: 0;
+      }
+
+      .section:last-child {
+        padding-bottom: 24px;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .key-hints {
+        display: inline-flex;
+      }
+
+      .touch-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .js-motion .name-word,
+      .js-motion .scroll-reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="topbar-label mono">Dossier // Index 2026</span>
+    <button
+      type="button"
+      class="theme-btn mono"
+      id="themeToggle"
+      aria-label="Toggle color theme"
+      aria-pressed="false"
+    >
+      <span class="theme-swatch" aria-hidden="true"></span>
+      <span id="themeLabel">DARK</span>
+      <kbd class="kbd" aria-hidden="true">T</kbd>
+    </button>
+  </header>
+
+  <main class="page-grid">
+    <!-- Left Sticky Identity -->
+    <aside class="hero" aria-label="Introduction">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Open to work &middot; B.E. CSE, Year 3</span>
+      </div>
+
+      <h1 class="hero-name" aria-label="Daksh Rana">
+        <span class="name-mask"><span class="name-word word-1">Daksh</span></span>
+        <span class="name-mask nowrap"><span class="name-word word-2">Rana<span class="cursor" aria-hidden="true"></span></span></span>
+      </h1>
+
+      <p class="hero-tagline">
+        Full-stack developer building
+        <span class="rotator" aria-live="polite">
+          <span class="rotator-measure" aria-hidden="true">real-time systems</span>
+          <span class="rotator-item is-active">MERN apps</span>
+          <span class="rotator-item">real-time systems</span>
+          <span class="rotator-item">clean logic</span>
+        </span>
+      </p>
+
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href="resume.pdf"
+          download="Daksh_Rana_Resume.pdf"
+          id="resumeBtn"
+        >
+          Download Resume
+        </a>
+        <a
+          class="btn btn-outline"
+          href="https://github.com/dakshrana724"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub &#8599;
+        </a>
+      </div>
+
+      <div class="hero-links">
+        <a class="inline-link" href="mailto:dakshrana724@gmail.com">dakshrana724@gmail.com</a>
+        <button type="button" class="copy-trigger mono" id="copyEmailBtn" aria-label="Copy email address">
+          COPY
+        </button>
+        <a
+          class="inline-link"
+          href="https://www.linkedin.com/in/daksh-rana/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn &#8599;
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Scrolling Dossier Content -->
+    <div class="content-col">
+      <!-- Selected Work -->
+      <section class="section scroll-reveal" aria-labelledby="work-heading">
+        <div class="section-header">
+          <h2 class="section-kicker mono" id="work-heading">01 // Selected Work</h2>
+          <div class="key-hints mono" aria-hidden="true">
+            <kbd class="kbd">1</kbd>
+            <kbd class="kbd">2</kbd>
+            <kbd class="kbd">3</kbd>
+            <span>open</span>
+            <span>&middot;</span>
+            <kbd class="kbd">ESC</kbd>
+            <span>close</span>
+          </div>
+          <span class="touch-hint mono">Tap row to inspect</span>
+        </div>
+
+        <ol class="project-list" id="projectList">
+          <!-- 01 Rath -->
+          <li class="project-item" data-project="1">
+            <button
+              type="button"
+              class="project-trigger"
+              aria-expanded="false"
+              aria-controls="panel-1"
+              id="btn-1"
+            >
+              <span class="project-num mono">01</span>
+              <span class="project-heading">
+                <span class="project-title">Rath</span>
+                <span class="project-impact">Real-time vehicle repair booking &amp; mechanic matching platform</span>
+              </span>
+              <span class="project-right">
+                <span class="project-tags-preview mono">MERN &middot; Socket.io</span>
+                <span class="project-arrow mono" aria-hidden="true">&#8594;</span>
+              </span>
+            </button>
+
+            <div class="project-panel" id="panel-1" aria-hidden="true">
+              <div class="project-panel-clip">
+                <div class="project-panel-body">
+                  <p class="project-desc">
+                    Full-stack repair marketplace connecting customers, verified mechanics, and admins. Built with role-based JWT authentication, live job state tracking over Socket.io (Accepted to Completed), and weighted mechanic ranking by rating, distance, and active queue load.
+                  </p>
+                  <ul class="project-chips mono" aria-label="Technologies used">
+                    <li>React</li>
+                    <li>Node.js</li>
+                    <li>Express</li>
+                    <li>MongoDB</li>
+                    <li>Socket.io</li>
+                    <li>JWT</li>
+                  </ul>
+                  <div class="project-cta-row">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-muted-disabled"
+                      aria-disabled="true"
+                      title="Live deployment link not added yet"
+                    >
+                      Live &#8599; (Soon)
+                    </button>
+                    <a
+                      class="btn btn-sm btn-outline"
+                      href="https://github.com/dakshrana724/Rath"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub &#8599;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 02 Acoustic Safety Analytics -->
+          <li class="project-item" data-project="2">
+            <button
+              type="button"
+              class="project-trigger"
+              aria-expanded="false"
+              aria-controls="panel-2"
+              id="btn-2"
+            >
+              <span class="project-num mono">02</span>
+              <span class="project-heading">
+                <span class="project-title">Acoustic Safety Analytics</span>
+                <span class="project-impact">Edge ML cabin audio triage with multi-cloud LLM failover</span>
+              </span>
+              <span class="project-right">
+                <span class="project-tags-preview mono">Python &middot; Edge AI</span>
+                <span class="project-arrow mono" aria-hidden="true">&#8594;</span>
+              </span>
+            </button>
+
+            <div class="project-panel" id="panel-2" aria-hidden="true">
+              <div class="project-panel-clip">
+                <div class="project-panel-body">
+                  <p class="project-desc">
+                    Event-driven transit safety monitor that filters benign cabin speech locally via a trained NLP classifier before triggering cloud inference. Distress events route through a Gemini-to-Groq (Llama 3.1) circuit breaker and dispatch non-blocking Twilio voice and SMS alerts via Flask-SocketIO.
+                  </p>
+                  <ul class="project-chips mono" aria-label="Technologies used">
+                    <li>Python</li>
+                    <li>Flask-SocketIO</li>
+                    <li>React</li>
+                    <li>Gemini API</li>
+                    <li>Groq</li>
+                    <li>Twilio</li>
+                  </ul>
+                  <div class="project-cta-row">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-muted-disabled"
+                      aria-disabled="true"
+                      title="Live deployment link not added yet"
+                    >
+                      Live &#8599; (Soon)
+                    </button>
+                    <a
+                      class="btn btn-sm btn-outline"
+                      href="https://github.com/dakshrana724/Real-Time-Acoustic-Safety-Analytics"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub &#8599;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 03 Wanderer -->
+          <li class="project-item" data-project="3">
+            <button
+              type="button"
+              class="project-trigger"
+              aria-expanded="false"
+              aria-controls="panel-3"
+              id="btn-3"
+            >
+              <span class="project-num mono">03</span>
+              <span class="project-heading">
+                <span class="project-title">Wanderer</span>
+                <span class="project-impact">Full-stack stay &amp; travel discovery app with MVC routing</span>
+              </span>
+              <span class="project-right">
+                <span class="project-tags-preview mono">Express &middot; MongoDB</span>
+                <span class="project-arrow mono" aria-hidden="true">&#8594;</span>
+              </span>
+            </button>
+
+            <div class="project-panel" id="panel-3" aria-hidden="true">
+              <div class="project-panel-clip">
+                <div class="project-panel-body">
+                  <p class="project-desc">
+                    Server-rendered tourism and stay platform engineered with clean MVC separation, Passport local session authentication, Joi payload validation, Cloudinary media storage, and Gemini-assisted travel features.
+                  </p>
+                  <ul class="project-chips mono" aria-label="Technologies used">
+                    <li>Node.js</li>
+                    <li>Express</li>
+                    <li>MongoDB</li>
+                    <li>EJS</li>
+                    <li>Passport</li>
+                    <li>Cloudinary</li>
+                  </ul>
+                  <div class="project-cta-row">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-muted-disabled"
+                      aria-disabled="true"
+                      title="Live deployment link not added yet"
+                    >
+                      Live &#8599; (Soon)
+                    </button>
+                    <a
+                      class="btn btn-sm btn-outline"
+                      href="https://github.com/dakshrana724/Wanderer"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub &#8599;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Toolkit -->
+      <section class="section scroll-reveal" aria-labelledby="toolkit-heading">
+        <div class="section-header">
+          <h2 class="section-kicker mono" id="toolkit-heading">02 // Toolkit</h2>
+        </div>
+
+        <dl class="toolkit-list">
+          <div class="toolkit-row">
+            <dt class="mono">Languages</dt>
+            <dd>JavaScript, Java, C, C++, Python</dd>
+          </div>
+          <div class="toolkit-row">
+            <dt class="mono">Frontend</dt>
+            <dd>React, Tailwind CSS, HTML5, CSS3, GSAP</dd>
+          </div>
+          <div class="toolkit-row">
+            <dt class="mono">Backend</dt>
+            <dd>Node.js, Express, Flask, Socket.io, REST APIs</dd>
+          </div>
+          <div class="toolkit-row">
+            <dt class="mono">Database</dt>
+            <dd>MongoDB, Mongoose</dd>
+          </div>
+          <div class="toolkit-row">
+            <dt class="mono">Tools</dt>
+            <dd>Git, GitHub, Postman, Linux, VS Code</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Currently -->
+      <section class="section scroll-reveal" aria-labelledby="currently-heading">
+        <div class="section-header">
+          <h2 class="section-kicker mono" id="currently-heading">03 // Currently</h2>
+        </div>
+        <p class="currently-line">
+          <span class="currently-tag mono">Learning</span>
+          <span>DSA in Java, system design basics, and production MERN architecture.</span>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer scroll-reveal">
+    <nav class="footer-links" aria-label="Footer contact and social links">
+      <a class="inline-link" href="mailto:dakshrana724@gmail.com">dakshrana724@gmail.com</a>
+      <a
+        class="inline-link"
+        href="https://github.com/dakshrana724"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub &#8599;
+      </a>
+      <a
+        class="inline-link"
+        href="https://www.linkedin.com/in/daksh-rana/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn &#8599;
+      </a>
+      <a
+        class="inline-link"
+        href="https://leetcode.com/u/Daksh_ra9a/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LeetCode &#8599;
+      </a>
+    </nav>
+    <span class="footer-meta mono">Press T to toggle theme</span>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'portfolio-theme';
+      var EMAIL = 'dakshrana724@gmail.com';
+      var root = document.documentElement;
+      var themeToggle = document.getElementById('themeToggle');
+      var themeLabel = document.getElementById('themeLabel');
+      var copyBtn = document.getElementById('copyEmailBtn');
+      var projectItems = Array.prototype.slice.call(document.querySelectorAll('.project-item'));
+
+      /* ---------- Theme Management ---------- */
+      function getTheme() {
+        return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      }
+
+      function applyTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (themeLabel) themeLabel.textContent = theme.toUpperCase();
+        if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'light' ? '#F5F3EE' : '#0E0E0F');
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, theme);
+          } catch (e) {
+            /* Ignore storage restrictions */
+          }
+        }
+      }
+
+      function toggleTheme() {
+        applyTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+      }
+
+      applyTheme(getTheme(), false);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+      }
+
+      /* ---------- Project Accordion (Smooth CSS Grid Height) ---------- */
+      function setPanelFocusability(panel, isOpen) {
+        var interactive = panel.querySelectorAll('a, button');
+        interactive.forEach(function (el) {
+          el.tabIndex = isOpen ? 0 : -1;
+        });
+      }
+
+      function setProjectOpen(item, isOpen) {
+        var trigger = item.querySelector('.project-trigger');
+        var panel = item.querySelector('.project-panel');
+        if (!trigger || !panel) return;
+
+        item.classList.toggle('is-open', isOpen);
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        panel.setAttribute('aria-hidden', String(!isOpen));
+        setPanelFocusability(panel, isOpen);
+      }
+
+      function closeAllProjects() {
+        projectItems.forEach(function (item) {
+          setProjectOpen(item, false);
+        });
+      }
+
+      function toggleProject(numStr) {
+        var target = projectItems.find(function (item) {
+          return item.getAttribute('data-project') === numStr;
+        });
+        if (!target) return;
+
+        var shouldOpen = !target.classList.contains('is-open');
+        closeAllProjects();
+        if (shouldOpen) {
+          setProjectOpen(target, true);
+        }
+      }
+
+      projectItems.forEach(function (item) {
+        var trigger = item.querySelector('.project-trigger');
+        var panel = item.querySelector('.project-panel');
+        if (panel) setPanelFocusability(panel, false);
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function () {
+          toggleProject(item.getAttribute('data-project'));
+        });
+      });
+
+      /* ---------- Keyboard Shortcuts: 1, 2, 3, Esc, T ---------- */
+      document.addEventListener('keydown', function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        var active = document.activeElement;
+        if (
+          active &&
+          (active.tagName === 'INPUT' ||
+            active.tagName === 'TEXTAREA' ||
+            active.tagName === 'SELECT' ||
+            active.isContentEditable)
+        ) {
+          return;
+        }
+
+        if (event.key === '1' || event.key === '2' || event.key === '3') {
+          toggleProject(event.key);
+        } else if (event.key === 'Escape') {
+          closeAllProjects();
+        } else if (event.key === 't' || event.key === 'T') {
+          toggleTheme();
+        }
+      });
+
+      /* ---------- Hero Masked Word Reveal Trigger (after font ready) ---------- */
+      var reducedMotionQuery =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var prefersReducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+
+      function startHeroReveal() {
+        if (root.classList.contains('is-hero-ready')) return;
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            root.classList.add('is-hero-ready');
+          });
+        });
+      }
+
+      if (prefersReducedMotion) {
+        root.classList.add('is-hero-ready');
+      } else {
+        var heroFallback = window.setTimeout(startHeroReveal, 250);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            window.clearTimeout(heroFallback);
+            startHeroReveal();
+          });
+        } else {
+          startHeroReveal();
+        }
+      }
+
+      /* ---------- Tagline Word Rotator (every 2.5s) ---------- */
+      var rotatorItems = Array.prototype.slice.call(document.querySelectorAll('.rotator-item'));
+      var rotatorTimer = null;
+
+      if (rotatorItems.length > 1 && !prefersReducedMotion) {
+        var currentWordIndex = 0;
+
+        rotatorTimer = window.setInterval(function () {
+          if (document.hidden) return;
+
+          var prevWord = rotatorItems[currentWordIndex];
+          currentWordIndex = (currentWordIndex + 1) % rotatorItems.length;
+          var nextWord = rotatorItems[currentWordIndex];
+
+          nextWord.classList.remove('is-exit', 'is-active');
+          void nextWord.offsetWidth;
+
+          prevWord.classList.remove('is-active');
+          prevWord.classList.add('is-exit');
+          nextWord.classList.add('is-active');
+
+          window.setTimeout(function () {
+            prevWord.classList.remove('is-exit');
+          }, 450);
+        }, 2500);
+      }
+
+      /* ---------- Scroll Fade-Up via IntersectionObserver (Once Only) ---------- */
+      var scrollTargets = Array.prototype.slice.call(document.querySelectorAll('.scroll-reveal'));
+
+      function revealAllImmediate() {
+        scrollTargets.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealAllImmediate();
+      } else if (scrollTargets.length) {
+        var observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+        );
+
+        scrollTargets.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      /* ---------- Copy Email Helper ---------- */
+      var resetTimer = null;
+
+      function showCopied() {
+        if (!copyBtn) return;
+        copyBtn.textContent = 'COPIED';
+        copyBtn.classList.add('is-copied');
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          copyBtn.textContent = 'COPY';
+          copyBtn.classList.remove('is-copied');
+        }, 1800);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showCopied();
+        } catch (e) {
+          /* Ignore */
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(showCopied).catch(function () {
+              fallbackCopy(EMAIL);
+            });
+          } else {
+            fallbackCopy(EMAIL);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
